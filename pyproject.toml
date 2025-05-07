@@ -21,6 +21,7 @@ dynamic = ["version"]
 dependencies = [
   "bluesky",
   "ophyd",
+  "ophyd-async",
   "numpy",
   "requests",
   "strenum ; python_version < '3.11'",
@@ -34,6 +35,7 @@ dependencies = [
 dev = [
   "pre-commit",
   "pytest",
+  "pytest-asyncio",
   "pytest-cov",
   "pytest-virtualenv",
   "caproto!=1.2.0",
@@ -67,3 +69,6 @@ extend-ignore = ["E203", "E704"]
 checks = ["all", "EX01", "SA01", "ES01", "RT01"]
 exclude = ["(?:^_|\\._)[^_].*",]
 exclude_files = ["^tests/.*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
