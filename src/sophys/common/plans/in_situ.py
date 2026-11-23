@@ -43,7 +43,12 @@ class EU3508ValueRange:
     max: float
 
 
-RegionType = tuple[Literal["ramp", "dwell"], int | float, int | float, int | float]
+RegionType = tuple[
+    Literal["ramp", "dwell"],
+    Annotated[int | float, EU3508ValueRange(0.1, 10)],
+    Annotated[int | float, EU3508ValueRange(30, 1000)],
+    Annotated[int | float, EU3508ValueRange(0.1, 1440)],
+]
 
 
 class EU3508ProgrammingError(Exception):  # numpydoc ignore=GL08
@@ -53,10 +58,7 @@ class EU3508ProgrammingError(Exception):  # numpydoc ignore=GL08
 
 def program_eu3508_segment(
     heating_device: EU3508,
-    segment_type: Literal["ramp", "dwell"],
-    ramp_rate: Annotated[float, EU3508ValueRange(0.1, 10)] | None = None,
-    temperature: Annotated[float, EU3508ValueRange(30, 1000)] | None = None,
-    duration: Annotated[float, EU3508ValueRange(0.1, 1440)] | None = None,
+    segment: RegionType,
     end_type: Literal["reset", "dwell"] = "dwell",
     run: bool = False,
     block_queue: bool = True,
@@ -72,15 +74,12 @@ def program_eu3508_segment(
     ----------
     heating_device : EU3508
         Ophyd device object for EU3508.
-    segment_type : str
-        It can be either 'ramp' or 'dwell'.
-    ramp_rate : float, optional
-        The temperature rate in °C/min used in the ramp segment.
-        For targets higher than 400°C, the maximum rate is 5°C/min.
-    temperature : float, optional
-        The target temperature in °C for the ramp segment.
-    duration : float, optional
-        The time spent in minutes during the dwell segment.
+    segment : RegionType,
+        A tuple that defines the segment (or region).
+        The signature must be a `str`representing the segment type,
+        an `int` or `float` representing the temperature rate,
+        an `int` or `float` representing the target temperature,
+        an `int` or `float` representing the plateau duration.
     end_type : str, optional
         It can be either 'dwell' or 'reset'. Defaults to 'dwell'.
     run : bool, optional
@@ -95,6 +94,10 @@ def program_eu3508_segment(
         Complete Status of the `heating_device`.
         If not blocking queue, the status will always be complete.
 
+    See Also
+    --------
+    RegionType : Type hint for the signature of the tuple representing a segment (or region).
+
     Notes
     -----
     This plan always program the segment in the same slot of the available segments of the device.
@@ -105,6 +108,7 @@ def program_eu3508_segment(
     This means, that the first segment is always used to program the 'segment_type'
     and that the second segment is always programmed as an END segment with 'end_type'.
     """
+    (segment_type, ramp_rate, temperature, duration) = segment
     logger.info(f"Programming {heating_device.name}")
     logger.info(f"Programming segment type as {segment_type}")
     yield from mv(
@@ -280,37 +284,23 @@ def program_eu3508(
     }
 
     _md.update(md)
-    *regions, last_region = regions  # separate the last region to set it's end_type.
+    *regions, last_segment = regions  # separate the last region to set it's end_type.
 
     def inner():  # numpydoc ignore=GL08
 
         if len(regions) > 0:
-            for i, (segment_type, ramp_rate, temperature, duration) in enumerate(
-                regions
-            ):
+            for i, segment in enumerate(regions):
                 logger.info(f"Configuring Segment # {i}")
                 yield from program_eu3508_segment(
                     heating_device=heating_device,
-                    segment_type=segment_type,
-                    ramp_rate=ramp_rate,
-                    temperature=temperature,
-                    duration=duration,
+                    segment=segment,
                     run=True,
                 )
 
         logger.info("Configuring Last Segment")
-        (
-            last_segment_type,
-            last_segment_rate,
-            last_segment_temp,
-            last_segment_duration,
-        ) = last_region
         yield from program_eu3508_segment(
             heating_device=heating_device,
-            segment_type=last_segment_type,
-            ramp_rate=last_segment_rate,
-            temperature=last_segment_temp,
-            duration=last_segment_duration,
+            segment=last_segment,
             end_type=last_region_end_type,
             run=True,
         )
