@@ -1,4 +1,4 @@
-from .aravis import AravisDetector
+from .aravis import AravisDetector  # numpydoc ignore=GL08
 from .c400 import C400, OldC400
 from .cam import CamBase_V33, Xspress3DetectorCamV33
 from .compacteras import CompactERAS
@@ -21,3 +21,4 @@ from .tatu import Tatu9401, Tatu9401V2, Tatu9403, TatuFlyScan
 from .xspress import Xspress
 from .vpu import VPU
 from .dcm import DCMFactory
+from .eurotherm import EU3508
