@@ -1,4 +1,6 @@
-from ophyd import (  # numpydoc ignore=GL08
+from typing import Literal  # numpydoc ignore=GL08
+
+from ophyd import (
     Component,
     Device,
     EpicsSignal,
@@ -36,7 +38,7 @@ class Lakeshore336LoopControl(PVPositionerIsClose):
         kind="hinted",
     )
 
-    atol = 0.1  # in Kelvin
+    atol = 1  # in Kelvin
 
     heater = FormattedComponent(
         EpicsSignalRO,
@@ -111,7 +113,7 @@ class Lakeshore336LoopControl(PVPositionerIsClose):
     def __init__(
         self,
         prefix: str,
-        loop_number: int,
+        loop_number: Literal[1, 2],
         settle_time: float = 0.0,
         **kwargs,
     ):
@@ -130,33 +132,10 @@ class Lakeshore336LoopControl(PVPositionerIsClose):
             Additional keyword arguments to pass to the parent class.
         """
 
-        if loop_number not in (1, 2):
-            raise ValueError("loop_number must be 1 or 2.")
-
         self.loop_number = loop_number
         self._paused_setpoint: float | None = None
 
         super().__init__(prefix=prefix, settle_time=settle_time, **kwargs)
-
-    def pause(self):
-        """Hold the current temperature by setting the loop setpoint to the current readback value."""
-        current_sp = self.setpoint.get()
-        current_temp = self.readback.get()
-        self._paused_setpoint = current_sp
-        return self.set(current_temp)
-
-    def resume(self):
-        """
-        Restore the setpoint saved by `pause()`.
-
-        Returns
-        -------
-        Status
-            The status object returned by `set()`.
-        """
-        if self._paused_setpoint is None:
-            raise RuntimeError("No paused setpoint stored. Call pause() first.")
-        return self.set(self._paused_setpoint)
 
 
 class Lakeshore336(Device):
