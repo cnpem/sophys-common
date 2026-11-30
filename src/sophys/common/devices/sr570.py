@@ -50,6 +50,55 @@ class GainModes(str, Enum):
     LOW_DRIFT = "LOW DRIFT"
 
 
+class FilterMode(int, Enum):
+    """Filter modes for the SR570 pre-amplifier."""
+
+    NO_FILTER = 0
+    HIGHPASS_6_DB = 1
+    HIGHPASS_12_DB = 2
+    BANDPASS_6_DB = 3
+    LOWPASS_6_DB = 4
+    LOWPASS_12_DB = 5
+
+
+class LowPassFrequency(int, Enum):
+    """Low pass frequency for the SR570 pre-amplifier."""
+
+    HZ_0_03 = 0
+    HZ_0_1 = 1
+    HZ_0_3 = 2
+    HZ_1 = 3
+    HZ_3 = 4
+    HZ_10 = 5
+    HZ_30 = 6
+    HZ_100 = 7
+    HZ_300 = 8
+    KHZ_1 = 9
+    KHZ_3 = 10
+    KHZ_10 = 11
+    KHZ_30 = 12
+    KHZ_100 = 13
+    KHZ_300 = 14
+    MHZ_1 = 15
+
+
+class HighPassFrequency(int, Enum):
+    """High pass frequency for the SR570 pre-amplifier."""
+
+    HZ_0_03 = 0
+    HZ_0_1 = 1
+    HZ_0_3 = 2
+    HZ_1 = 3
+    HZ_3 = 4
+    HZ_10 = 5
+    HZ_30 = 6
+    HZ_100 = 7
+    HZ_300 = 8
+    KHZ_1 = 9
+    KHZ_3 = 10
+    KHZ_10 = 11
+
+
 class SR570(Device):
     """Stanford SR570 pre-amplifier ophyd device."""
 
