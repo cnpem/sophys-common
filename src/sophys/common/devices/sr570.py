@@ -102,25 +102,25 @@ class HighPassFrequency(int, Enum):
 class SR570(Device):
     """Stanford SR570 pre-amplifier ophyd device."""
 
-    sensitivity_value = Component(EpicsSignal, "sens_num", kind="normal", string=True)
-    sensitivity_unit = Component(EpicsSignal, "sens_unit", kind="normal", string=True)
+    sensitivity_value = Component(EpicsSignal, "sens_num", kind="config", string=True)
+    sensitivity_unit = Component(EpicsSignal, "sens_unit", kind="config", string=True)
 
-    offset_on = Component(EpicsSignal, "offset_on", kind="normal", string=True)
-    offset_sign = Component(EpicsSignal, "offset_sign", kind="normal", string=True)
-    offset_value = Component(EpicsSignal, "offset_num", kind="normal", string=True)
-    offset_unit = Component(EpicsSignal, "offset_unit", kind="normal", string=True)
-    offset_fine = Component(EpicsSignal, "off_u_put", kind="normal", string=True)
-    offset_cal = Component(EpicsSignal, "offset_cal", kind="normal", string=True)
+    offset_on = Component(EpicsSignal, "offset_on", kind="config", string=True)
+    offset_sign = Component(EpicsSignal, "offset_sign", kind="config", string=True)
+    offset_value = Component(EpicsSignal, "offset_num", kind="config", string=True)
+    offset_unit = Component(EpicsSignal, "offset_unit", kind="config", string=True)
+    offset_fine = Component(EpicsSignal, "off_u_put", kind="config", string=True)
+    offset_cal = Component(EpicsSignal, "offset_cal", kind="config", string=True)
 
-    set_all = Component(EpicsSignal, "init.PROC", kind="normal")
+    set_all = Component(EpicsSignal, "init.PROC", kind="config")
 
-    bias_value = Component(EpicsSignal, "bias_put", kind="normal", string=True)
-    bias_on = Component(EpicsSignal, "bias_on", kind="normal", string=True)
+    bias_value = Component(EpicsSignal, "bias_put", kind="config", string=True)
+    bias_on = Component(EpicsSignal, "bias_on", kind="config", string=True)
 
-    filter_type = Component(EpicsSignal, "filter_type", kind="normal", string=True)
-    filter_lowpass = Component(EpicsSignal, "low_freq", kind="normal", string=True)
-    filter_highpass = Component(EpicsSignal, "high_freq", kind="normal", string=True)
+    filter_type = Component(EpicsSignal, "filter_type", kind="config", string=True)
+    filter_lowpass = Component(EpicsSignal, "low_freq", kind="config", string=True)
+    filter_highpass = Component(EpicsSignal, "high_freq", kind="config", string=True)
 
-    gain_mode = Component(EpicsSignal, "gain_mode", kind="normal", string=True)
-    invert = Component(EpicsSignal, "invert_on", kind="normal", string=True)
-    blank = Component(EpicsSignal, "blank_on", kind="normal", string=True)
+    gain_mode = Component(EpicsSignal, "gain_mode", kind="config", string=True)
+    invert = Component(EpicsSignal, "invert_on", kind="config", string=True)
+    blank = Component(EpicsSignal, "blank_on", kind="config", string=True)
