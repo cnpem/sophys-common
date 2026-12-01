@@ -219,5 +219,5 @@ class SR830(Device):
 
     # READ
     read_selection = Component(EpicsSignal, "read.SCAN", kind="config")
-    read = Component(EpicsSignal, "read.PROC", kind="config")
+    read_proc = Component(EpicsSignal, "read.PROC", kind="config")
     read_parameter = Component(EpicsSignal, "SlowRead", kind="config")
