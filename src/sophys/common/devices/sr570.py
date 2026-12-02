@@ -42,7 +42,7 @@ class GainUnits(int, Enum):
     mA_V = 3
 
 
-class GainModes(str, Enum):
+class GainMode(str, Enum):
     """Gain modes for the SR570 pre-amplifier."""
 
     HIGH_BW = "HIGH BW"
