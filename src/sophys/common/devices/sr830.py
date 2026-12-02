@@ -73,7 +73,7 @@ class ReserveMode(str, Enum):
 class NotchFilterMode(str, Enum):
     """Notch Filter modes for the SR830 amplifier."""
 
-    NONE = "None"
+    NONE_MODE = "None"
     LINE = "Line"
     LINE_2X = "2x Line"
     BOTH = "Both"
@@ -92,7 +92,7 @@ class DisplayModeChannelOne(str, Enum):
 class RatioModeChannelOne(str, Enum):
     """Ratio modes for the SR830 amplifier channel one."""
 
-    NONE = "None"
+    NONE_MODE = "None"
     AUXIN1 = "AuxIn1"
     AUXIN2 = "AuxIn2"
 
@@ -100,7 +100,7 @@ class RatioModeChannelOne(str, Enum):
 class ExpandModeChannelOne(str, Enum):
     """Expand modes for the SR830 amplifier channel one."""
 
-    NONE = "None"
+    NONE_MODE = "None"
     X_10 = "x10"
     X_100 = "x100"
 
@@ -125,7 +125,7 @@ class DisplayModeChannelTwo(str, Enum):
 class RatioModeChannelTwo(str, Enum):
     """Ratio modes for the SR830 amplifier channel two."""
 
-    NONE = "None"
+    NONE_MODE = "None"
     AUXIN3 = "AuxIn3"
     AUXIN4 = "AuxIn4"
 
@@ -133,7 +133,7 @@ class RatioModeChannelTwo(str, Enum):
 class ExpandModeChannelTwo(str, Enum):
     """Expand modes for the SR830 amplifier channel two."""
 
-    NONE = "None"
+    NONE_MODE = "None"
     X_10 = "x10"
     X_100 = "x100"
 
