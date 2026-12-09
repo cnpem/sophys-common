@@ -1,5 +1,7 @@
 # numpydoc ignore=GL08
 
+from sophys.common.utils.status import PremadeStatus
+from ophyd.status import SubscriptionStatus
 from enum import IntEnum
 from ophyd import Component, Device, EpicsSignal, EpicsSignalRO, PVPositionerIsClose
 from ophyd.areadetector import CamBase, DetectorBase, EpicsSignalWithRBV, ImagePlugin
@@ -86,6 +88,18 @@ class OceanOpticsSpectrometer(Device):  # numpydoc ignore=PR01
         super().__init__(*args, **kwargs)
 
         self.lazy_wait_for_connection = False
+
+    def trigger(self):
+        """Send a new trigger via Software. Do nothing if not configured for such."""
+        if self.external_trigger_mode.get(as_string=True) != "Software":
+            return PremadeStatus(success=True)
+
+        def _done_acquisition(*, old_value, value, **kwargs):
+            return old_value == 1 and value == 0
+
+        sts = SubscriptionStatus(self.acquiring, _done_acquisition)
+
+        return self.acquire.set(1, timeout=5.0) & sts
 
 
 class Ocean_OceanDirect_Status(IntEnum):
