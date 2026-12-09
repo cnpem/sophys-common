@@ -1,3 +1,5 @@
+# numpydoc ignore=GL08
+
 from .aravis import AravisDetector
 from .c400 import C400, OldC400
 from .cam import CamBase_V33, Xspress3DetectorCamV33
@@ -8,7 +10,7 @@ from .hvps import HVPS
 from .ids import UndulatorKymaAPU
 from .mobipix import Mobipix, MobipixEnergyThresholdSetter
 from .motor import ControllableMotor, ExtendedEpicsMotor, MotorGroup
-from .ocean import OceanOpticsSpectrometer
+from .ocean import OceanOpticsSpectrometer, OceanOpticsSpectrometer_OceanDirect
 from .picolo import Picolo, PicoloFlyScan
 from .pilatus_300k import Pilatus, PilatusWithoutHDF5
 from .pimega import Pimega, PimegaFlyScan
