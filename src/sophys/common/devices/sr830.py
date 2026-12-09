@@ -142,7 +142,7 @@ class OutputChannelTwo(str, Enum):
     """Output value for the SR830 amplifier channel two."""
 
     DISP = "Disp"
-    X = "Y"
+    Y = "Y"
 
 
 class ReadValuesRate(str, Enum):
