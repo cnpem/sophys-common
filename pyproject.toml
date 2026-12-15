@@ -21,7 +21,7 @@ dynamic = ["version"]
 dependencies = [
   "bluesky",
   "ophyd",
-  "ophyd-async~=0.21.1",
+  "ophyd-async~=0.23.0",
   "numpy",
   "requests",
   "strenum ; python_version < '3.11'",

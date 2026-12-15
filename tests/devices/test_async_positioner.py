@@ -1,13 +1,16 @@
 import pytest
 
-import asyncio
-
 from typing import Annotated as A
 from unittest.mock import ANY
 
+from ophyd_async.core import (
+    DeviceMock,
+    default_mock_class,
+    set_mock_put_proceeds,
+)
 from ophyd_async.core import init_devices, set_mock_value, SignalR, SignalRW
 from ophyd_async.core import StandardReadableFormat as Format
-from ophyd_async.epics.core import EpicsDevice, PvSuffix as Pv
+from ophyd_async.epics.core import EpicsDevice, PvSuffix as Pv, epics_signal_rw
 from ophyd_async.testing import (
     StatusWatcher,
     assert_reading,
@@ -16,6 +19,17 @@ from ophyd_async.testing import (
 )
 
 from sophys.common.devices.async_positioner import BasePositioner
+
+
+class NoMovableMock(DeviceMock["PositionerTest"]):
+    """Mock behaviour that instantly moves readback to setpoint."""
+
+    async def connect(self, device: "PositionerTest") -> None:
+        pass
+
+
+@default_mock_class(NoMovableMock)
+class PositionerTest(BasePositioner, EpicsDevice): ...
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -46,8 +60,7 @@ async def _test_positioner_movement(
         target=final_pos,
         time_elapsed=ANY,
     )
-    # Wait a bit and give it an update, checking that the watcher is called with it
-    await asyncio.sleep(0.1)
+    await wait_for_pending_wakeups()
 
     await assert_value(positioner.setpoint, final_pos)
     assert not s.done
@@ -72,11 +85,12 @@ async def _test_positioner_movement(
         await before_end_func(s)
         await wait_for_pending_wakeups()
 
+    set_mock_put_proceeds(positioner.setpoint, True)
     assert s.done
     assert s.success
 
 
-class _SimpleMockPositioner(BasePositioner, EpicsDevice):
+class _SimpleMockPositioner(PositionerTest):
     readback: A[SignalR[float], Pv("Readback"), Format.HINTED_SIGNAL]
     setpoint: A[SignalRW[float], Pv("Setpoint")]
 
@@ -122,12 +136,16 @@ async def test_simple_positioner(simple_mock_positioner):
     await _test_positioner_movement(simple_mock_positioner)
 
 
-class _MockPositionerWithActuator(BasePositioner, EpicsDevice):
+class _MockPositionerWithActuator(PositionerTest):
     readback: A[SignalR[float], Pv("Readback"), Format.HINTED_SIGNAL]
     setpoint: A[SignalRW[float], Pv("Setpoint")]
 
-    actuate: A[SignalRW[float], Pv("Actuate")]
     actuate_value = 2.5
+
+    def __init__(self, prefix: str, name: str = ""):
+        super().__init__(prefix=prefix, name=name)
+
+        self.actuate = epics_signal_rw(float, "Actuate")
 
 
 @pytest.fixture
@@ -156,12 +174,16 @@ async def test_positioner_with_actuator(mock_positioner_with_actuator):
     )
 
 
-class _MockPositionerWithDone(BasePositioner, EpicsDevice):
+class _MockPositionerWithDone(PositionerTest):
     readback: A[SignalR[float], Pv("Readback"), Format.HINTED_SIGNAL]
     setpoint: A[SignalRW[float], Pv("Setpoint")]
 
-    done: A[SignalRW[float], Pv("Done")]
     done_value = 1.5
+
+    def __init__(self, prefix: str, name: str = ""):
+        super().__init__(prefix=prefix, name=name)
+
+        self.done = epics_signal_rw(float, "Done")
 
 
 @pytest.fixture
