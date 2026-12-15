@@ -1,6 +1,6 @@
 from enum import Enum  # numpydoc ignore=GL08
 
-from ophyd import Component, Device, EpicsSignal
+from ophyd import Component, Device, EpicsSignal, EpicsSignalRO
 
 
 # Enums classes
@@ -191,7 +191,9 @@ class SR830(Device):
 
     # Display
     display_ch1 = Component(EpicsSignal, "DispCh1", kind="config")
+    display_ch1_value = Component(EpicsSignalRO, "Disp1", kind="hinted")
     display_ch2 = Component(EpicsSignal, "DispCh2", kind="config")
+    display_ch2_value = Component(EpicsSignalRO, "Disp2", kind="hinted")
 
     # Ratio
     ratio_ch1 = Component(EpicsSignal, "RatioCh1", kind="config")
@@ -215,7 +217,8 @@ class SR830(Device):
     auto_reserve = Component(EpicsSignal, "AutoResv", kind="config")
 
     # Reference display
-    disp3ch = Component(EpicsSignal, "Disp3Ch", kind="config")
+    display_ch3 = Component(EpicsSignal, "Disp3Ch", kind="config")
+    display_ch3_value = Component(EpicsSignalRO, "REF", kind="hinted")
 
     # READ
     read_selection = Component(EpicsSignal, "read.SCAN", kind="config")
