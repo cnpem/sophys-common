@@ -97,6 +97,28 @@ class TestRegistry:
         assert registry.find(name="my_motor_1") is my_motor_1
         assert registry.find(name="my_motor_2") is my_motor_2
 
+    async def test_registry_instantiation_fails_not_in_locals(self):
+        async def _instantiate_device():
+            _my_motor_1 = Motor("SOMETHING:NON:EXISTENT")
+
+        async with register_async_devices(
+            "TEST", timeout=1.0, mock=True, raise_on_error=True
+        ):
+            # Fail: Instantiated in a subfunction (different call frame)
+            await _instantiate_device()
+
+            # Success: Instantiated and added to the current call frame locals
+            _my_motor_2 = Motor("SOMETHING:NON:EXISTENT")
+
+            # Fail: Instantiated, but not in current call frame locals
+            Motor("SOMETHING:NON:EXISTENT", name="_my_motor_3")
+
+        registry = get_named_registry("TEST")
+        assert registry is not None
+        assert registry.find(name="_my_motor_1", allow_none=True) is None
+        assert registry.find(name="_my_motor_2", allow_none=True) is not None
+        assert registry.find(name="_my_motor_3", allow_none=True) is None
+
     async def test_registry_instantiation_with_partial_timeout(self, soft_ioc):
         async with register_async_devices("TEST", timeout=1.0):
             my_motor_1 = Motor(soft_ioc + "SLIT:TOP")
