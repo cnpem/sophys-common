@@ -3,11 +3,12 @@ from typing import Literal  # numpydoc ignore=GL08
 from ophyd import (
     Component,
     Device,
-    EpicsSignal,
     EpicsSignalRO,
     FormattedComponent,
 )
 from ophyd.pv_positioner import PVPositionerIsClose
+
+from ..utils.signals import EpicsSignalWithDotRBV
 
 
 class Lakeshore336LoopControl(PVPositionerIsClose):
@@ -27,9 +28,8 @@ class Lakeshore336LoopControl(PVPositionerIsClose):
     """
 
     setpoint = FormattedComponent(
-        EpicsSignal,
-        "{prefix}TEMP{loop_number}:SP:RBV",
-        write_pv="{prefix}TEMP{loop_number}:SP",
+        EpicsSignalWithDotRBV,
+        "{prefix}TEMP{loop_number}:SP",
     )
 
     readback = FormattedComponent(
@@ -47,66 +47,57 @@ class Lakeshore336LoopControl(PVPositionerIsClose):
     )
 
     heater_range = FormattedComponent(
-        EpicsSignal,
-        "{prefix}HEATER{loop_number}:RANGE:SP:RBV",
-        write_pv="{prefix}HEATER{loop_number}:RANGE:SP",
+        EpicsSignalWithDotRBV,
+        "{prefix}HEATER{loop_number}:RANGE:SP",
         string=True,
         kind="config",
     )
 
     pid_P = FormattedComponent(
-        EpicsSignal,
-        "{prefix}P{loop_number}:SP:RBV",
-        write_pv="{prefix}P{loop_number}:SP",
+        EpicsSignalWithDotRBV,
+        "{prefix}P{loop_number}:SP",
         kind="config",
     )
 
     pid_I = FormattedComponent(
-        EpicsSignal,
-        "{prefix}I{loop_number}:SP:RBV",
-        write_pv="{prefix}I{loop_number}:SP",
+        EpicsSignalWithDotRBV,
+        "{prefix}I{loop_number}:SP",
         kind="config",
     )
 
     pid_D = FormattedComponent(
-        EpicsSignal,
-        "{prefix}D{loop_number}:SP:RBV",
-        write_pv="{prefix}D{loop_number}:SP",
+        EpicsSignalWithDotRBV,
+        "{prefix}D{loop_number}:SP",
         kind="config",
     )
 
     ramp_rate = FormattedComponent(
-        EpicsSignal,
-        "{prefix}RAMP_RATE{loop_number}:SP:RBV",
-        write_pv="{prefix}RAMP_RATE{loop_number}:SP",
+        EpicsSignalWithDotRBV,
+        "{prefix}RAMP_RATE{loop_number}:SP",
         kind="config",
     )
 
     ramp_on = FormattedComponent(
-        EpicsSignal,
-        "{prefix}RAMP_ON{loop_number}:SP:RBV",
-        write_pv="{prefix}RAMP_ON{loop_number}:SP",
+        EpicsSignalWithDotRBV,
+        "{prefix}RAMP_ON{loop_number}:SP",
         kind="config",
     )
 
     control = FormattedComponent(
-        EpicsSignal,
-        "{prefix}CTRL_IN{loop_number}:SP:RBV",
-        write_pv="{prefix}CTRL_IN{loop_number}:SP",
+        EpicsSignalWithDotRBV,
+        "{prefix}CTRL_IN{loop_number}:SP",
         kind="config",
     )
 
     manual_out = FormattedComponent(
-        EpicsSignal,
-        "{prefix}MANUAL_OUT{loop_number}:SP:RBV",
-        write_pv="{prefix}MANUAL_OUT{loop_number}:SP",
+        EpicsSignalWithDotRBV,
+        "{prefix}MANUAL_OUT{loop_number}:SP",
         kind="config",
     )
 
     mode = FormattedComponent(
-        EpicsSignal,
-        "{prefix}OUT_MODE{loop_number}:SP:RBV",
-        write_pv="{prefix}OUT_MODE{loop_number}:SP",
+        EpicsSignalWithDotRBV,
+        "{prefix}OUT_MODE{loop_number}:SP",
         kind="config",
     )
 
