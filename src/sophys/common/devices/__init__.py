@@ -18,6 +18,7 @@ from .pmt import Photomultiplier
 from .power_pmac import PowerPmacScan
 from .simulated import instantiate_sim_devices
 from .slit import HorizontalSlit, KinematicSlit, Slit, VerticalSlit
+from .sr570 import SR570
 from .storage_ring import StorageRing
 from .tatu import Tatu9401, Tatu9401V2, Tatu9403, TatuFlyScan
 from .vpu import VPU
